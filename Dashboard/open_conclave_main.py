@@ -15,7 +15,7 @@ def test_open_conclave_and_send_message():
     driver = webdriver.Chrome()
     driver.get("https://web.conclavity.com")
     driver.maximize_window()
-    print("🚀 Browser launched successfully")
+    print(" Browser launched successfully")
 
     wait = WebDriverWait(driver, 20)
 
@@ -26,9 +26,9 @@ def test_open_conclave_and_send_message():
     # Wait until Home page is loaded
     try:
         wait.until(EC.presence_of_element_located((By.XPATH, "//p[contains(text(),'Conclave')]")))
-        print("🏠 Home page loaded successfully")
+        print(" Home page loaded successfully")
     except:
-        print("⚠️ Home page not detected — login may have failed")
+        print(" Home page not detected — login may have failed")
 
     # Step 3: Open Conclave & Send Message
     try:
@@ -39,15 +39,15 @@ def test_open_conclave_and_send_message():
         page.open_conclave(conclave_name)
         page.send_message("Hello Automation Test! Hello Automation Test! Hello Automation Test! Hello Automation Test! Hello Automation Test! Hello Automation Test! Hello Automation Test! Hello Automation Test! Hello Automation Test! Hello Automation Test!")
         page.verify_message_sent("Hello Automation Test!")
-        print("✅ Message sent and verified successfully!")
+        print("Message sent and verified successfully!")
 
     except Exception as e:
-        print(f"❌ Test failed: {e}")
+        print(f" Test failed: {e}")
 
     finally:
         time.sleep(3)
         driver.quit()
-        print("🎯 Browser closed. Test completed!")
+        print(" Browser closed. Test completed!")
 
 
 if __name__ == "__main__":

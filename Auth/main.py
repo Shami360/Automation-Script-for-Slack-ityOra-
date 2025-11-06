@@ -17,9 +17,9 @@ login_page.login("user1@no-where-exist.com", "1234")
 
 # Step 3: Verify Dashboard loaded
 if "home" in driver.page_source.lower() or "profileInfo" in driver.current_url:
-    print("✅ Login successful and profileInfo loaded")
+    print(" Login successful and profileInfo loaded")
 else:
-    print("❌ Login failed or profileInfo not found")  
+    print(" Login failed or profileInfo not found")  
      
 
 time.sleep(5)

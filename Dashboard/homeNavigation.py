@@ -20,17 +20,17 @@ class NavigationPage:
             # Click section
             btn = self.wait.until(EC.element_to_be_clickable(locator))
             btn.click()
-            print(f"✅ Clicked on {name}")
+            print(f" Clicked on {name}")
             time.sleep(2)
 
             # Now go back to Messages
             messages_btn = self.wait.until(EC.element_to_be_clickable(self.messages_button))
             messages_btn.click()
-            print(f"🔙 Returned to Messages from {name}")
+            print(f" Returned to Messages from {name}")
             time.sleep(2)
 
         except Exception as e:
-            print(f"❌ Error while navigating {name}:", e)
+            print(f" Error while navigating {name}:", e)
 
     def test_navigation_and_settings(self):
         try:
@@ -40,5 +40,5 @@ class NavigationPage:
             self.click_and_return_to_messages(self.media_button, "Media")
 
         except Exception as e:
-            print("❌ Error during navigation test:", e)
+            print(" Error during navigation test:", e)
 

@@ -10,7 +10,7 @@ def test_open_conclave_and_add_member():
     driver = webdriver.Chrome()
     driver.get("https://web.conclavity.com")
     driver.maximize_window()
-    print("🚀 Browser launched successfully")
+    print(" Browser launched successfully")
 
     wait = WebDriverWait(driver, 20)
 
@@ -24,12 +24,12 @@ def test_open_conclave_and_add_member():
         page.add_member("sherazkhan48477@gmail.com")
 
     except Exception as e:
-        print("❌ Test failed:", e)
+        print(" Test failed:", e)
 
     finally:
         time.sleep(2)
         driver.quit()
-        print("🧾 Test completed successfully!")
+        print(" Test completed successfully!")
 
 
 if __name__ == "__main__":

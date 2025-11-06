@@ -12,45 +12,42 @@ class LoginPage:
 
     def login(self, email, otp):
         wait = WebDriverWait(self.driver, 15)
-        overall_status = True  # Track full login success/failure
+        overall_status = True  
 
-        # Step 1: Enter Email
         try:
             email_field = wait.until(EC.visibility_of_element_located(self.email_input))
             email_field.send_keys(email)
-            print("✅ Step 1 Passed: Email entered successfully.")
+            print("Step 1 Passed: Email entered successfully.")
             time.sleep(1)
         except Exception as e:
-            print("❌ Step 1 Failed: Unable to enter email →", e)
+            print("Step 1 Failed: Unable to enter email →", e)
             overall_status = False
 
-        # Step 2: Click Continue
         try:
             continue_btn = wait.until(EC.element_to_be_clickable(self.continue_btn))
             continue_btn.click()
-            print("✅ Step 2 Passed: Continue button clicked.")
+            print(" Step 2 Passed: Continue button clicked.")
             time.sleep(2)
         except Exception as e:
-            print("❌ Step 2 Failed: Continue button not clickable →", e)
+            print(" Step 2 Failed: Continue button not clickable →", e)
             overall_status = False
 
-        # Step 3: Enter Static OTP
         try:
             otp_boxes = wait.until(EC.presence_of_all_elements_located(self.otp_inputs))
             if len(otp_boxes) == len(otp):
                 for i in range(len(otp)):
                     otp_boxes[i].send_keys(otp[i])
-                print("✅ Step 3 Passed: Static OTP entered successfully.")
+                print("Step 3 Passed: Static OTP entered successfully.")
             else:
-                print("⚠️ Step 3 Warning: OTP box count mismatch.")
+                print("Step 3 Warning: OTP box count mismatch.")
                 overall_status = False
             time.sleep(3)
         except Exception as e:
-            print("❌ Step 3 Failed: Unable to enter OTP →", e)
+            print("Step 3 Failed: Unable to enter OTP →", e)
             overall_status = False
 
-        # ✅ Final Result
+
         if overall_status:
-            print("\n🎉 Login process completed successfully!\n")
+            print("\nLogin process completed successfully!\n")
         else:
-            print("\n❌ Login process failed — check above steps for details.\n")
+            print("\nLogin process failed — check above steps for details.\n")

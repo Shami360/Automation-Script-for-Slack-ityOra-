@@ -21,9 +21,9 @@ create_profile.create_profile(
     image_path=image_path
 )
 if "home" in driver.page_source.lower() or "" in driver.current_url:
-    print("✅ Login successful and profileInfo loaded")
+    print(" Login successful and profileInfo loaded")
 else:
-    print("❌ Login failed or profileInfo not found") 
+    print(" Login failed or profileInfo not found") 
 
 time.sleep(5)
 driver.quit()
